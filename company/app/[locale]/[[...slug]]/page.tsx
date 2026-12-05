@@ -13,7 +13,6 @@ import PrivacyContent from "@/components/page-content/privacy-content";
 import { ServicesContent } from "@/components/page-content/services-content";
 import VisaHubContent from "@/components/page-content/visa-hub-content";
 import WhyContent from "@/components/page-content/why-content";
-import StudyInJapan from "@/components/study-in-japan";
 import { getMessages, isLocale, LOCALES, type Locale } from "@/lib/i18n";
 import {
   BUSINESS_AREA_SLUGS,
@@ -24,14 +23,12 @@ import { buildBusinessAreaMetadata } from "@/lib/business-area-seo";
 import { LP_V1_META } from "@/lib/lp-v1-copy";
 import { PRIVACY_COPY } from "@/lib/privacy-copy";
 import { buildPageMetadata } from "@/lib/seo";
-import { STUDY_IN_JAPAN_SLUG } from "@/lib/study-in-japan-routing";
-import { buildStudyInJapanMetadata } from "@/lib/study-in-japan-seo";
 import { VISAS } from "@/lib/visas";
 import { getLocalizedVisa, getVisaMessages } from "@/lib/visa-i18n";
 
 type LocalizedPageProps = { params: Promise<{ locale: string; slug?: string[] }> };
 
-const STATIC_ROUTES = ["", "about", "services", "gallery", "partners", "why", "contact", "privacy", "visa", STUDY_IN_JAPAN_SLUG] as const;
+const STATIC_ROUTES = ["", "about", "services", "gallery", "partners", "why", "contact", "privacy", "visa"] as const;
 
 export const dynamicParams = false;
 
@@ -95,7 +92,6 @@ export async function generateMetadata({ params }: LocalizedPageProps): Promise<
     };
   }
   const route = slug.join("/");
-  if (route === STUDY_IN_JAPAN_SLUG) return buildStudyInJapanMetadata(value);
   const copy = routeMetadata(value, route);
   if (!copy) return {};
   return buildPageMetadata({
@@ -116,7 +112,6 @@ export default async function LocalizedPage({ params }: LocalizedPageProps) {
   if (route === "") return <HomeContent locale={locale} />;
   if (route === "about") return <AboutContent locale={locale} />;
   if (route === "services") return <ServicesContent locale={locale} />;
-  if (route === STUDY_IN_JAPAN_SLUG) return <StudyInJapan locale={locale} />;
   if (route === "gallery") return <GalleryContent locale={locale} />;
   if (route === "partners") return <PartnersContent locale={locale} />;
   if (route === "why") return <WhyContent locale={locale} />;

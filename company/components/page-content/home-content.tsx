@@ -9,7 +9,6 @@ import ProcessSteps from "@/components/process-steps";
 import FaqSection from "@/components/faq-section";
 import CtaBanner from "@/components/cta-banner";
 import LatestInsights from "@/components/blog/latest-insights";
-import StudyInJapanPromo from "@/components/study-in-japan-promo";
 import { DEFAULT_LOCALE, getMessages, localizedHref, type Locale } from "@/lib/i18n";
 import { partnersRegionAnchor } from "@/lib/partnership-network";
 import { SECTION_LABELS } from "@/lib/section-labels";
@@ -24,7 +23,6 @@ export function HomeContent({ locale = DEFAULT_LOCALE }: { locale?: Locale }) {
   return (
     <main>
       <HeroSlideshow locale={locale} />
-      <StudyInJapanPromo locale={locale} />
 
       <section id="intro" aria-labelledby="intro-title" className="border-b border-line bg-surface text-ink">
         <div className="page-wrap py-[clamp(7.5rem,14vw,12.5rem)] text-center">

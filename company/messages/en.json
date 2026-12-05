@@ -47,7 +47,6 @@
     "services": "Services",
     "visa": "Visa information",
     "blog": "Insights",
-    "japanStudy": "Study in Japan",
     "gallery": "Gallery",
     "partners": "Partnerships",
     "why": "Trust and expertise",
@@ -61,14 +60,15 @@
     "openMenu": "Open menu",
     "closeMenu": "Close menu",
     "mobileNav": "Mobile navigation",
-    "mobileNotice": "Available in six languages, including Korean.",
+    "mobileNotice": "Available in seven languages, including Korean.",
     "languages": {
       "ko": "한국어",
       "en": "English",
       "ja": "日本語",
       "ne": "नेपाली",
       "vi": "Tiếng Việt",
-      "lo": "ລາວ"
+      "lo": "ລາວ",
+      "my": "မြန်မာဘာသာ"
     }
   },
   "footer": {
@@ -124,7 +124,7 @@
     },
     "services": {
       "title": "We unite education, Korea, and Japan in one operating system",
-      "description": "Each service area may appear separate, but in practice selection, training, examinations, visas, and settlement are connected."
+      "description": "Each service area may appear separate, but in practice selection, training, examinations, visas, and settlement are connected. We recruit students in Nepal and Myanmar for study in Korea. In Myanmar, we also recruit students who want to study in Japan."
     },
     "partners": {
       "title": "Nationwide activities and partner network",
@@ -295,7 +295,7 @@
       "main": {
         "title": "Talent should not simply be sent; it should be prepared",
         "paragraphs": {
-          "first": "Jeongwoo Human Resource Development Institute connects talent from Nepal, Vietnam, Myanmar, Laos, and Sri Lanka with companies in Korea and Japan. In Nepal we run vocational training directly; in the other countries we select candidates with local partners. We lawfully connect talent equipped with job, language, and cultural skills to each company’s requirements.",
+          "first": "Jeongwoo Human Resource Development Institute connects talent from Nepal, Vietnam, Myanmar, Laos, and Sri Lanka with companies in Korea and Japan. In Nepal we run vocational training directly; in the other countries we select candidates with local partners. We lawfully connect talent equipped with job, language, and cultural skills to each company’s requirements. We recruit students in Nepal and Myanmar for study in Korea. In Myanmar, we also recruit students who want to study in Japan.",
           "second": "In July 2026, we signed MOUs with six organizations in Nepal to strengthen cooperation for worker selection, qualification verification, education, and immigration administration."
         },
         "servicesCta": "Services",
@@ -306,13 +306,13 @@
     "services": {
       "metadata": {
         "title": "Services",
-        "description": "From vocational schools in Nepal and Korean work visas (E-9, E-7, D-2, D-4) to Japan’s Specified Skilled Worker program: Jeongwoo Human Resource Development Institute’s three core service areas and one-stop process."
+        "description": "We support hiring for care and hospitality in Japan and welding in Korea. We recruit students in Nepal and Myanmar for study in Korea, and in Myanmar for study in Japan."
       },
       "banner": {
         "eyebrow": "Service structure",
         "context": "Integrated operation of training, visas, and matching",
         "title": "Services",
-        "description": "This is more than simple placement. We connect companies with verified talent through an integrated structure of local training, visas, and matching.",
+        "description": "This is more than simple placement. We connect companies with verified talent through an integrated structure of local training, visas, and matching. We recruit students in Nepal and Myanmar for study in Korea. In Myanmar, we also recruit students who want to study in Japan.",
         "crumb": "Services",
         "alt": "Field image illustrating Services"
       },

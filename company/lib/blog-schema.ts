@@ -132,6 +132,7 @@ export const imageManifestSchema = z.array(
       ne: z.string().min(8),
       vi: z.string().min(8),
       lo: z.string().min(8),
+      my: z.string().min(8),
     }),
   }),
 );

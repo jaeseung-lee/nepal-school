@@ -6,9 +6,7 @@ import BlogMarkdown from "@/components/blog/blog-markdown";
 import { getImageManifest, type BlogPost } from "@/lib/blog";
 import { BLOG_COPY, formatBlogDate } from "@/lib/blog-copy";
 import { getBlogIndexPath, type BlogLocale } from "@/lib/blog-routing";
-import { localizedHref } from "@/lib/i18n";
-
-const JURISDICTIONS = { KR: "Korea", JP: "Japan", NP: "Nepal" } as const;
+import { getMessages, localizedHref } from "@/lib/i18n";
 
 function getHeadings(content: string): string[] {
   return [...content.matchAll(/^##\s+(.+)$/gm)].map((match) => match[1]).slice(0, 7);
@@ -22,6 +20,7 @@ export default function BlogArticle({ post, locale }: { post: BlogPost; locale: 
   const copy = BLOG_COPY[locale];
   const indexPath = getBlogIndexPath(locale);
   const headings = getHeadings(post.content);
+  const jurisdiction = new Intl.DisplayNames(locale, { type: "region" }).of(post.jurisdiction);
 
   return (
     <main>
@@ -29,7 +28,7 @@ export default function BlogArticle({ post, locale }: { post: BlogPost; locale: 
       <article>
         <header data-hero-overlay className="surface-dark bg-night pb-12 pt-32 text-white sm:pt-40 lg:pb-16">
           <div className="page-wrap">
-            <nav aria-label="Breadcrumb" className="text-meta text-white/80">
+            <nav aria-label={getMessages(locale).common.currentLocation} className="text-meta text-white/80">
               <ol className="flex flex-wrap items-center gap-2">
                 <li><Link href={localizedHref(locale, "/")} className="underline-offset-4 transition hover:text-white hover:underline">{copy.home}</Link></li>
                 <li aria-hidden="true">/</li>
@@ -48,7 +47,7 @@ export default function BlogArticle({ post, locale }: { post: BlogPost; locale: 
             <div className="mt-10 grid gap-5 border-t border-white/30 pt-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,32.5rem)] lg:gap-16">
               <p className="flex flex-wrap items-center gap-x-5 gap-y-1 text-meta tabular-nums text-white/80">
                 {post.publishedAt ? <span>{copy.published} {formatBlogDate(locale, post.publishedAt)}</span> : null}
-                <span>{post.readingMinutes}{copy.minutes}</span>
+                <span>{post.readingMinutes.toLocaleString(locale)}{copy.minutes}</span>
                 <span>{copy.updated} {formatBlogDate(locale, post.modifiedAt)}</span>
               </p>
               <p className="text-description text-white/90">{post.summary}</p>
@@ -69,7 +68,7 @@ export default function BlogArticle({ post, locale }: { post: BlogPost; locale: 
           <dl className="grid border-t border-ink sm:grid-cols-2 lg:grid-cols-4">
             {[
               [copy.asOf, formatBlogDate(locale, post.asOf)],
-              [copy.jurisdiction, JURISDICTIONS[post.jurisdiction]],
+              [copy.jurisdiction, jurisdiction],
               [copy.author, post.author.name],
               [copy.sourcesTitle, formatBlogDate(locale, post.sourceVerification.checkedAt)],
             ].map(([label, value]) => (
@@ -95,7 +94,7 @@ export default function BlogArticle({ post, locale }: { post: BlogPost; locale: 
           ) : null}
 
           <div className="mt-12">
-            <BlogMarkdown content={post.content} images={getImageManifest()} />
+            <BlogMarkdown content={post.content} images={getImageManifest()} dataTableLabel={copy.dataTable} />
           </div>
 
           <section className="mt-16 border-t border-ink pt-10" aria-labelledby="sources-title">

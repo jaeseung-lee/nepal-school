@@ -39,7 +39,7 @@ function BusinessAreaCards({ locale }: { locale: "ko" | "ja" }) {
             <div className="mt-5 flex items-center justify-between gap-4 text-meta text-muted">
               <p>
                 <span aria-hidden="true" className="font-semibold text-ink">
-                  {area.route.originCode} → {area.route.destinationCode}
+                  {area.route.originCodes.join(" · ")} → {area.route.destinationCode}
                 </span>
                 <span className="sr-only">
                   {area.ui.originLabel} {area.route.originName}, {area.ui.destinationLabel} {area.route.destinationName}

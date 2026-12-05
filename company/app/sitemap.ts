@@ -10,7 +10,6 @@ import {
 import { LOCALES, localizedHref } from "@/lib/i18n";
 import { CONTENT_LAST_MODIFIED, languageAlternates } from "@/lib/seo";
 import { SITE_URL } from "@/lib/site";
-import { STUDY_IN_JAPAN_LOCALES, studyInJapanAlternates, studyInJapanPath } from "@/lib/study-in-japan-routing";
 import { VISAS } from "@/lib/visas";
 
 export const dynamic = "force-dynamic";
@@ -44,21 +43,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const businessAreaPages: MetadataRoute.Sitemap = BUSINESS_AREA_SLUGS.flatMap((slug) =>
     BUSINESS_AREA_LOCALES.map((locale) => ({
       url: `${SITE_URL}${businessAreaPath(locale, slug)}`,
-      lastModified: BUSINESS_AREA_LAST_MODIFIED,
+      lastModified: slug === "korea-study" ? CONTENT_LAST_MODIFIED : BUSINESS_AREA_LAST_MODIFIED,
       changeFrequency: "monthly" as const,
       priority: 0.9,
       alternates: { languages: businessAreaLanguageAlternates(slug) },
     })),
   );
-
-  const studyLanguages = studyInJapanAlternates();
-  const studyPages: MetadataRoute.Sitemap = STUDY_IN_JAPAN_LOCALES.map((locale) => ({
-    url: SITE_URL + studyInJapanPath(locale),
-    lastModified: CONTENT_LAST_MODIFIED,
-    changeFrequency: "monthly",
-    priority: 0.9,
-    alternates: { languages: studyLanguages },
-  }));
 
   const publishedPosts = getAllBlogPosts({ includeReview: false });
   const blogPages = publishedPosts.map((post) => {
@@ -88,7 +78,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     ...localizedPages,
     ...businessAreaPages,
-    ...studyPages,
     ...BLOG_LOCALES.map((locale) => ({
       url: SITE_URL + getBlogIndexPath(locale),
       lastModified: blogLastModified,

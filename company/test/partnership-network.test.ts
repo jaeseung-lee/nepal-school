@@ -22,8 +22,8 @@ test("presentation activities, confirmed updates, and partner logos are complete
   }
 });
 
-test("all six languages describe every institution and region", () => {
-  for (const locale of ["ko", "en", "ja", "ne", "vi", "lo"]) {
+test("all supported languages describe every institution and region", () => {
+  for (const locale of ["ko", "en", "ja", "ne", "vi", "lo", "my"]) {
     const { network } = JSON.parse(readFileSync(`messages/${locale}.json`, "utf8"));
     for (const item of NETWORK_INSTITUTIONS) {
       assert.ok(network.institutions[item.id].name);

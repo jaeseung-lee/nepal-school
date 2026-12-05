@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { pretendard } from "@/app/fonts";
+import { notoSansMyanmar, pretendard } from "@/app/fonts";
 import PublicShell from "@/components/public-shell";
 import { isLocale, LOCALES } from "@/lib/i18n";
 import { buildRootMetadata } from "@/lib/seo";
@@ -26,7 +26,7 @@ export default async function LocaleLayout({ children, params }: Readonly<{ chil
 
   return (
     <html lang={locale} className={pretendard.variable}>
-      <body className="bg-paper font-sans text-ink antialiased">
+      <body className={`bg-paper text-ink antialiased ${locale === "my" ? notoSansMyanmar.className : "font-sans"}`}>
         <PublicShell locale={locale}>{children}</PublicShell>
       </body>
     </html>

@@ -2,6 +2,7 @@ import en from "@/messages/visa/en.json";
 import ja from "@/messages/visa/ja.json";
 import ko from "@/messages/visa/ko.json";
 import lo from "@/messages/visa/lo.json";
+import my from "@/messages/visa/my.json";
 import ne from "@/messages/visa/ne.json";
 import vi from "@/messages/visa/vi.json";
 import type { Locale } from "@/lib/i18n";
@@ -28,6 +29,7 @@ const CATALOGS: Record<Locale, VisaMessages> = {
   ne: ne as VisaMessages,
   vi: vi as VisaMessages,
   lo: lo as VisaMessages,
+  my: my as VisaMessages,
 };
 
 export function getVisaMessages(locale: Locale): VisaMessages {

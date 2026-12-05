@@ -54,7 +54,7 @@ test("release slots publish three together then one each Mon/Wed/Fri at 09:00 JS
   assert.throws(() => publicationSlots(releaseAt, 1.5));
 });
 
-test("90 new articles keep source evidence, distinct topic heroes and no fabricated publication date", () => {
+test("New articles keep source evidence, distinct topic heroes and no fabricated publication date", () => {
   const audit = JSON.parse(fs.readFileSync(path.join(process.cwd(), "docs/blog/2026-10-source-audit.json"), "utf8"));
   const heroes = new Set<string>();
   assert.equal(plan.topics.length, 15);
@@ -96,12 +96,12 @@ test("manifest dimensions match actual WebP files", async () => {
   }
 });
 
-test("release preparation is read-only, all six translations share a slot, and apply preserves dates and content", () => {
+test("release preparation is read-only, all translations share a slot, and apply preserves dates and content", () => {
   const directory = fs.mkdtempSync(path.join(os.tmpdir(), "blog-release-test-"));
   try {
     copyReviewFixtures(directory);
     const release = prepareRelease(directory, releaseAt, approvalAt);
-    assert.equal(release.changes.length, 90);
+    assert.equal(release.changes.length, plan.topics.length * BLOG_LOCALES.length);
     for (const change of release.changes) assert.equal(fs.readFileSync(change.file, "utf8"), change.before);
     applyRelease(release.changes);
     for (const { topic, scheduledAt } of release.schedule) {

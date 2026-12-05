@@ -8,7 +8,7 @@ const TEST_DIRECTORY = path.dirname(fileURLToPath(import.meta.url));
 const MESSAGES_DIRECTORY = path.resolve(TEST_DIRECTORY, "..", "messages");
 const SITE_SOURCE_PATH = path.resolve(TEST_DIRECTORY, "..", "lib", "site.ts");
 const BASE_LOCALE = "ko";
-const SUPPORTED_LOCALES = ["ko", "en", "ja", "ne", "vi", "lo"];
+const SUPPORTED_LOCALES = ["ko", "en", "ja", "ne", "vi", "lo", "my"];
 
 function readGlobalSiteDescription() {
   const siteSource = readFileSync(SITE_SOURCE_PATH, "utf8");

@@ -4,7 +4,7 @@ import SeoTracker from "@/components/seo-tracker";
 import SiteFooter from "@/components/site-footer";
 import SiteHeader from "@/components/site-header";
 import JsonLd from "@/components/json-ld";
-import { getMessages, type Locale } from "@/lib/i18n";
+import { getMessages, LOCALES, type Locale } from "@/lib/i18n";
 import { SITE, SITE_URL } from "@/lib/site";
 
 export default function PublicShell({ children, locale }: { children: React.ReactNode; locale: Locale }) {
@@ -21,7 +21,7 @@ export default function PublicShell({ children, locale }: { children: React.Reac
           url: SITE_URL,
           name: messages.site.name,
           alternateName: SITE.brandName.en,
-          inLanguage: ["ko", "en", "ja", "ne", "vi", "lo"],
+          inLanguage: LOCALES,
           publisher: { "@id": `${SITE_URL}/#organization` },
         }}
       />
