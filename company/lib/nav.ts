@@ -1,8 +1,9 @@
 import { isBlogLocale } from "@/lib/blog-routing";
 import type { Locale } from "@/lib/i18n";
+import { STUDY_IN_JAPAN_PATH } from "@/lib/study-in-japan-routing";
 
 export interface NavItem {
-  key: "about" | "services" | "visa" | "blog" | "gallery" | "partners" | "why" | "contact";
+  key: "about" | "services" | "japanStudy" | "visa" | "blog" | "gallery" | "partners" | "why" | "contact";
   href: string;
   blogOnly?: boolean;
   /** 데스크톱 헤더에 바로 노출하는 주요 메뉴. 나머지는 메뉴 패널과 푸터에서만 보인다. */
@@ -15,6 +16,7 @@ export const NAV_ITEMS: readonly NavItem[] = [
   { key: "services", href: "/services", primary: true },
   { key: "visa", href: "/visa", primary: true },
   { key: "blog", href: "/blog", blogOnly: true, primary: true },
+  { key: "japanStudy", href: STUDY_IN_JAPAN_PATH },
   { key: "gallery", href: "/gallery" },
   { key: "partners", href: "/partners" },
   { key: "why", href: "/why" },
