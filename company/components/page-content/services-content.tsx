@@ -8,6 +8,7 @@ import ServiceCards from "@/components/service-cards";
 import ProcessSteps from "@/components/process-steps";
 import CtaBanner from "@/components/cta-banner";
 import JsonLd from "@/components/json-ld";
+import StudyInJapanPromo from "@/components/study-in-japan-promo";
 import { DEFAULT_LOCALE, getMessages, localizedHref, type Locale } from "@/lib/i18n";
 import { SITE_URL } from "@/lib/site";
 
@@ -40,6 +41,8 @@ export function ServicesContent({ locale = DEFAULT_LOCALE }: { locale?: Locale }
         photo={KEY_VISUALS.pages.services}
         label={SECTION_LABELS.pages.services}
       />
+
+      <StudyInJapanPromo locale={locale} />
 
       <section aria-labelledby="services-title" className="bg-paper py-section">
         <div className="page-wrap">

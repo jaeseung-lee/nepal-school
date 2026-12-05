@@ -96,7 +96,11 @@
     --text-subhead--letter-spacing: -0.015em;
     --text-title--letter-spacing: -0.015em;
   }
-  html:lang(ne), html:lang(lo) {
+  html:lang(my) body {
+    word-break: normal;
+  }
+
+  html:lang(ne), html:lang(lo), html:lang(my) {
     --text-display--letter-spacing: 0em;
     --text-headline--letter-spacing: 0em;
     --text-statement--letter-spacing: 0em;

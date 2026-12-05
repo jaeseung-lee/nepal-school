@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, type FocusEvent } from "react";
 import { BrandLogo } from "@/components/brand-logo";
 import { getNavItems, getPrimaryNavItems } from "@/lib/nav";
+import { MYANMAR_STUDY_PATH } from "@/lib/study-in-japan-routing";
 import {
   BLOG_LOCALES,
   getBlogIndexPath,
@@ -40,6 +41,7 @@ export default function SiteHeader() {
   const primaryNavItems = getPrimaryNavItems(locale);
   const onBlog = isBlogPath(pathname);
   const onBilingualBusinessArea = BUSINESS_AREA_PATH.test(pathname);
+  const showMyanmarStudy = !onBlog && !onBilingualBusinessArea;
   const languageOptions = onBlog
     ? BLOG_LOCALES
     : onBilingualBusinessArea
@@ -190,6 +192,14 @@ export default function SiteHeader() {
                   </Link>
                 </li>
               ))}
+              {showMyanmarStudy && (
+                <li className="mt-2 border-t border-white/15 pt-2">
+                  <Link href={MYANMAR_STUDY_PATH} hrefLang="my" className="block px-4 py-2 text-sm text-white/85 hover:bg-white/10 hover:text-white">
+                    <span lang="my">မြန်မာဘာသာ</span>
+                    <span className="block text-xs text-night-muted">{messages.nav.japanStudy}</span>
+                  </Link>
+                </li>
+              )}
             </ul>
           </div>
 
@@ -268,9 +278,12 @@ export default function SiteHeader() {
                 </Link>
               ))}
             </div>
-            {!onBlog && !onBilingualBusinessArea ? (
-              <p className="mt-4 text-xs leading-5 text-night-muted">{messages.header.mobileNotice}</p>
-            ) : null}
+            {showMyanmarStudy && (
+              <Link href={MYANMAR_STUDY_PATH} hrefLang="my" className="mt-3 inline-flex min-h-11 flex-wrap items-center gap-x-2 text-sm text-white/85 underline underline-offset-4 hover:text-white">
+                <span lang="my">မြန်မာဘာသာ</span>
+                <span className="text-xs">{messages.nav.japanStudy}</span>
+              </Link>
+            )}
 
             <Link
               href={localizedHref(locale, "/contact")}
