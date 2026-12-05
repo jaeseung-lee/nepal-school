@@ -74,9 +74,9 @@ test("활성 런타임·공개 문서에는 잘못된 회사명과 구 브랜드
   assert.equal(SITE.legalName.en, PUBLIC_BRAND);
 });
 
-test("공통 대체 링크가 6개 언어와 x-default를 제공한다", () => {
+test("공통 대체 링크가 7개 언어와 x-default를 제공한다", () => {
   const alternates = languageAlternates("/about");
-  assert.equal(Object.keys(alternates).length, 7);
+  assert.equal(Object.keys(alternates).length, LOCALES.length + 1);
   for (const locale of LOCALES) {
     assert.equal(alternates[locale], `${SITE_URL}${locale === "ko" ? "" : `/${locale}`}/about`);
   }
@@ -97,7 +97,7 @@ test("Pretendard는 로컬 WOFF2와 라이선스를 사용한다", () => {
   assert.doesNotMatch(read("app/(public-ko)/layout.tsx"), /cdn\.jsdelivr|next\/font\/google/);
 });
 
-test("144개 글이 24개 번역 묶음으로 완성되어 있다", () => {
+test("지원 언어별 글이 24개 번역 묶음으로 완성되어 있다", () => {
   const groups = new Map<string, Set<string>>();
   let count = 0;
   for (const locale of BLOG_LOCALES) {
@@ -114,7 +114,7 @@ test("144개 글이 24개 번역 묶음으로 완성되어 있다", () => {
       count += 1;
     }
   }
-  assert.equal(count, 144);
+  assert.equal(count, 24 * BLOG_LOCALES.length);
   assert.equal(groups.size, 24);
   for (const locales of groups.values()) assert.deepEqual([...locales].sort(), [...BLOG_LOCALES].sort());
 });

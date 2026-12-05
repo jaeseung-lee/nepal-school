@@ -61,7 +61,7 @@ export type BusinessArea = Readonly<{
   sector: BusinessAreaSector;
   theme: BusinessAreaTheme;
   route: Readonly<{
-    originCode: "NP";
+    originCodes: readonly ("NP" | "MM")[];
     originName: string;
     destinationCode: "JP" | "KR";
     destinationName: string;
@@ -204,7 +204,7 @@ const BUSINESS_AREA_REGISTRY = {
       sector: "caregiver",
       theme: "cobalt",
       route: {
-        originCode: "NP",
+        originCodes: ["NP"],
         originName: "네팔",
         destinationCode: "JP",
         destinationName: "일본",
@@ -326,7 +326,7 @@ const BUSINESS_AREA_REGISTRY = {
       sector: "caregiver",
       theme: "cobalt",
       route: {
-        originCode: "NP",
+        originCodes: ["NP"],
         originName: "ネパール",
         destinationCode: "JP",
         destinationName: "日本",
@@ -450,7 +450,7 @@ const BUSINESS_AREA_REGISTRY = {
       sector: "hospitality",
       theme: "clay",
       route: {
-        originCode: "NP",
+        originCodes: ["NP"],
         originName: "네팔",
         destinationCode: "JP",
         destinationName: "일본",
@@ -572,7 +572,7 @@ const BUSINESS_AREA_REGISTRY = {
       sector: "hospitality",
       theme: "clay",
       route: {
-        originCode: "NP",
+        originCodes: ["NP"],
         originName: "ネパール",
         destinationCode: "JP",
         destinationName: "日本",
@@ -696,23 +696,23 @@ const BUSINESS_AREA_REGISTRY = {
       sector: "study",
       theme: "cobalt",
       route: {
-        originCode: "NP",
-        originName: "네팔",
+        originCodes: ["NP", "MM"],
+        originName: "네팔·미얀마",
         destinationCode: "KR",
         destinationName: "한국",
         model: "유학생 모집·선발·입학·초기정착 협력",
       },
       meta: {
-        title: "한국 대학·어학당 네팔 유학생 모집 협력",
+        title: "한국 대학·어학당 네팔·미얀마 유학생 모집 협력",
         description:
-          "한국 대학·어학당과 협력해 네팔 학생 모집, 서류 검토, 입학·비자 안내, 입국 초기 정착의 역할을 단계별로 나눕니다.",
+          "한국 대학·어학당과 협력해 네팔·미얀마 학생 모집, 서류 검토, 입학·비자 안내, 입국 초기 정착의 역할을 단계별로 나눕니다.",
       },
       hero: {
-        eyebrow: "한국 · 대학/어학당 네팔 학생 유치 협력",
-        title: "네팔 현지 모집부터 한국 입학 후 첫 정착까지",
+        eyebrow: "한국 · 대학/어학당 네팔·미얀마 학생 유치 협력",
+        title: "네팔·미얀마 현지 모집부터 한국 입학 후 첫 정착까지",
         lead:
-          "한국 대학과 어학당이 정한 입학 기준을 네팔 현지 안내·모집 단계에 정확히 전달하고 후보자 검토, 원서 준비, 비자 안내, 입국 초기 지원의 역할과 책임을 함께 정합니다.",
-        summary: "한국 대학·어학당의 기준에 맞춰 네팔 학생 모집부터 입학·비자 안내와 초기 정착까지 지원합니다.",
+          "한국 대학과 어학당이 정한 입학 기준을 네팔·미얀마 현지 안내·모집 단계에 정확히 전달하고 후보자 검토, 원서 준비, 비자 안내, 입국 초기 지원의 역할과 책임을 함께 정합니다.",
+        summary: "한국 대학·어학당의 기준에 맞춰 네팔·미얀마 학생 모집부터 입학·비자 안내와 초기 정착까지 지원합니다.",
       },
       audience: {
         label: "주요 협력 대상",
@@ -720,9 +720,9 @@ const BUSINESS_AREA_REGISTRY = {
       },
       proposition: {
         label: "학교 기준에 맞춘 현지 모집",
-        title: "대학·어학당의 지원 기준을 네팔 현지 안내와 서류 검토에 그대로 반영합니다",
+        title: "대학·어학당의 지원 기준을 네팔·미얀마 현지 안내와 서류 검토에 그대로 반영합니다",
         body:
-          "입학 허가와 비자 심사를 대신 약속하지 않습니다. 학교가 정한 지원 자격, 제출 서류, 일정과 학생 안내 기준을 먼저 문서화하고 네팔 현지 모집·서류 검토에도 같은 기준을 적용합니다.",
+          "입학 허가와 비자 심사를 대신 약속하지 않습니다. 학교가 정한 지원 자격, 제출 서류, 일정과 학생 안내 기준을 먼저 문서화하고 네팔·미얀마 현지 모집·서류 검토에도 같은 기준을 적용합니다.",
       },
       framework: {
         title: "현지 접점부터 입국 초기 지원까지 역할을 분리합니다",
@@ -799,14 +799,14 @@ const BUSINESS_AREA_REGISTRY = {
       },
       cta: {
         eyebrow: "INSTITUTIONAL PARTNERSHIP",
-        title: "귀교의 입학 기준을 네팔 현지 모집에 반영합니다",
+        title: "귀교의 입학 기준을 네팔·미얀마 현지 모집에 반영합니다",
         description: "모집 대상, 후보자 검토, 입학 절차와 입국 초기 지원의 역할 분담을 기관 단위로 논의합니다.",
         label: "유학생 모집 협력 문의",
-        subject: "한국 대학·어학당 네팔 유학생 모집 협력 문의",
+        subject: "한국 대학·어학당 네팔·미얀마 유학생 모집 협력 문의",
       },
       relatedLabel: "다른 사업영역",
       schema: {
-        serviceType: "Nepal student recruitment and admissions support pathway design for Korean education providers",
+        serviceType: "Student recruitment in Nepal and Myanmar and admissions support pathway design for Korean education providers",
         areaServed: "South Korea",
         audienceType: ["universities", "university language institutes"],
       },
@@ -818,23 +818,23 @@ const BUSINESS_AREA_REGISTRY = {
       sector: "study",
       theme: "cobalt",
       route: {
-        originCode: "NP",
-        originName: "ネパール",
+        originCodes: ["NP", "MM"],
+        originName: "ネパール・ミャンマー",
         destinationCode: "KR",
         destinationName: "韓国",
         model: "留学生募集・選考・入学・初期定着連携",
       },
       meta: {
-        title: "韓国の大学・語学堂向けネパール人留学生募集連携",
+        title: "ネパール・ミャンマーから韓国の大学・語学堂への留学生募集",
         description:
-          "韓国の大学・語学堂向けに、ネパールでの学生募集、書類照合、入学・査証案内、入国後の初期定着の各段階の担当を示します。",
+          "韓国の大学・語学堂向けに、ネパールとミャンマーでの学生募集、書類照合、入学・査証案内、入国後の初期定着の各段階の担当を示します。",
       },
       hero: {
-        eyebrow: "韓国 · 大学／語学堂のネパール人学生募集連携",
-        title: "ネパールでの募集から、韓国入学後の第一歩まで",
+        eyebrow: "韓国の大学・語学堂への留学生募集",
+        title: "ネパールとミャンマーでの募集から、韓国入学後の第一歩まで",
         lead:
-          "韓国の大学・語学堂が定める入学基準をネパールでの案内・募集に正確に反映し、候補者情報の照合、出願準備、査証案内、入国初期支援の役割分担を定めます。",
-        summary: "韓国の大学・語学堂の基準に合わせ、ネパールでの募集から入学・査証案内、初期定着までをつなぎます。",
+          "韓国の大学・語学堂が定める入学基準をネパールとミャンマーでの案内・募集に正確に反映し、候補者情報の照合、出願準備、査証案内、入国初期支援の役割分担を定めます。",
+        summary: "韓国の大学・語学堂の基準に合わせ、ネパールとミャンマーでの募集から入学・査証案内、初期定着までをつなぎます。",
       },
       audience: {
         label: "主な連携先",
@@ -842,9 +842,9 @@ const BUSINESS_AREA_REGISTRY = {
       },
       proposition: {
         label: "学校基準に沿った現地募集",
-        title: "大学・語学堂の出願基準を、ネパールでの案内と書類照合にそのまま反映します",
+        title: "大学・語学堂の出願基準を、ネパールとミャンマーでの案内と書類照合にそのまま反映します",
         body:
-          "入学許可や査証審査を代わりに約束しません。学校が定める出願資格、提出書類、日程、学生案内の基準を文書化し、ネパールでの募集・書類照合にも同じ基準を適用します。",
+          "入学許可や査証審査を代わりに約束しません。学校が定める出願資格、提出書類、日程、学生案内の基準を文書化し、ネパールとミャンマーでの募集・書類照合にも同じ基準を適用します。",
       },
       framework: {
         title: "現地での募集から入国直後の支援まで、担当を分けます",
@@ -921,14 +921,14 @@ const BUSINESS_AREA_REGISTRY = {
       },
       cta: {
         eyebrow: "INSTITUTIONAL PARTNERSHIP",
-        title: "貴校の入学基準をネパールでの募集に反映します",
+        title: "貴校の入学基準をネパールとミャンマーでの募集に反映します",
         description: "募集対象、候補者情報の照合、入学手続、入国初期支援の役割分担を機関単位で協議します。",
         label: "留学生募集連携を相談",
-        subject: "韓国の大学・語学堂向けネパール人留学生募集連携相談",
+        subject: "ネパール・ミャンマーでの韓国留学の募集連携について",
       },
       relatedLabel: "その他の事業領域",
       schema: {
-        serviceType: "Nepal student recruitment and admissions support pathway design for Korean education providers",
+        serviceType: "Student recruitment in Nepal and Myanmar and admissions support pathway design for Korean education providers",
         areaServed: "South Korea",
         audienceType: ["universities", "university language institutes"],
       },
@@ -942,7 +942,7 @@ const BUSINESS_AREA_REGISTRY = {
       sector: "welding",
       theme: "ink",
       route: {
-        originCode: "NP",
+        originCodes: ["NP"],
         originName: "네팔",
         destinationCode: "KR",
         destinationName: "한국",
@@ -1064,7 +1064,7 @@ const BUSINESS_AREA_REGISTRY = {
       sector: "welding",
       theme: "ink",
       route: {
-        originCode: "NP",
+        originCodes: ["NP"],
         originName: "ネパール",
         destinationCode: "KR",
         destinationName: "韓国",

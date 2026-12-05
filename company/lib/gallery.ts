@@ -31,6 +31,11 @@ export type LocalizedGalleryItem = GalleryItem & GalleryCopy;
 
 const CATEGORY_COPY: Readonly<Record<GalleryCategory, Readonly<Record<GalleryLocale, GalleryCopy>>>> = {
   training: {
+    my: {
+      title: "ပညာသင်ယူမှုနှင့် လက်တွေ့လေ့ကျင့်မှု",
+      description: "နီပေါတွင် ကျောင်းသားများ အတူတကွ သင်ယူပြီး လက်တွေ့လေ့ကျင့်နေကြသည်။",
+      alt: "စာသင်ချိန် သို့မဟုတ် လက်တွေ့လေ့ကျင့်ချိန်တွင် ပါဝင်နေသော ကျောင်းသားများ",
+    },
     ko: {
       title: "교육과 실습",
       description: "네팔 교육 현장에서 학생들이 함께 배우고 실습하는 모습입니다.",
@@ -63,6 +68,11 @@ const CATEGORY_COPY: Readonly<Record<GalleryCategory, Readonly<Record<GalleryLoc
     },
   },
   facilities: {
+    my: {
+      title: "လေ့ကျင့်သင်ကြားရေး အဆောက်အအုံများ",
+      description: "ဒေသခံ သင်တန်းကျောင်းများရှိ စာသင်ခန်းများနှင့် လက်တွေ့လေ့ကျင့်ရာ နေရာများက ကျောင်းသားများ၏ သင်ယူမှုကို ပံ့ပိုးပေးသည်။",
+      alt: "နီပေါရှိ သင်တန်းကျောင်းတစ်ခု၏ စာသင်ခန်း သို့မဟုတ် လက်တွေ့လေ့ကျင့်ရာနေရာ",
+    },
     ko: {
       title: "교육 시설",
       description: "교육과 실습을 뒷받침하는 현지 기관의 교실과 시설입니다.",
@@ -95,6 +105,11 @@ const CATEGORY_COPY: Readonly<Record<GalleryCategory, Readonly<Record<GalleryLoc
     },
   },
   visits: {
+    my: {
+      title: "ဒေသခံအဖွဲ့အစည်းများသို့ သွားရောက်လေ့လာခြင်း",
+      description: "နီပေါရှိ ဒေသခံ ပညာရေးအဖွဲ့အစည်းများနှင့် မိတ်ဖက်အဖွဲ့များထံ သွားရောက်ပြီး အမြင်ဖလှယ်ကြသည်။",
+      alt: "နီပေါရှိ ပညာရေးအဖွဲ့အစည်း သို့မဟုတ် မိတ်ဖက်အဖွဲ့တစ်ခုထံ သွားရောက်တွေ့ဆုံစဉ်",
+    },
     ko: {
       title: "현지 기관 방문",
       description: "네팔의 교육기관과 협력 파트너를 방문해 교류하는 모습입니다.",
@@ -127,6 +142,11 @@ const CATEGORY_COPY: Readonly<Record<GalleryCategory, Readonly<Record<GalleryLoc
     },
   },
   meetings: {
+    my: {
+      title: "မိတ်ဖက်များနှင့် ပူးပေါင်းဆောင်ရွက်ရေး ဆွေးနွေးမှု",
+      description: "ကျောင်းသားများကို ပံ့ပိုးကူညီရေးနှင့် ပညာရေးပူးပေါင်းဆောင်ရွက်မှုများအကြောင်း မိတ်ဖက်များ တွေ့ဆုံဆွေးနွေးကြသည်။",
+      alt: "အစည်းအဝေး သို့မဟုတ် ကြိုဆိုပွဲတစ်ခုတွင် ပါဝင်နေသော မိတ်ဖက် ကိုယ်စားလှယ်များ",
+    },
     ko: {
       title: "협력 논의",
       description: "학생 지원과 교육 협력을 두고 파트너와 의견을 나누는 자리입니다.",
@@ -159,6 +179,11 @@ const CATEGORY_COPY: Readonly<Record<GalleryCategory, Readonly<Record<GalleryLoc
     },
   },
   interviews: {
+    my: {
+      title: "လူတွေ့မေးမြန်းခြင်းနှင့် ရွေးချယ်ခြင်း",
+      description: "နီပေါတွင် လျှောက်ထားသူများကို လူတွေ့မေးမြန်းပြီး ရွေးချယ်သည့် လုပ်ငန်းစဉ် ဖြစ်သည်။",
+      alt: "လျှောက်ထားသူများနှင့် လူတွေ့မေးမြန်းသူများ တွေ့ဆုံနေစဉ်",
+    },
     ko: {
       title: "면접과 선발",
       description: "네팔 현지에서 진행한 지원자 면접과 선발 절차의 현장입니다.",

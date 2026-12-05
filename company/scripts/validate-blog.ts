@@ -164,7 +164,8 @@ export function validateBlogContent(today = japanDate(new Date())): string[] {
     if (missing.length) errors.push(`${translationKey}: 번역 묶음에 누락된 언어가 있습니다: ${missing.join(", ")}`);
   }
   if (translationLocales.size !== 24) errors.push(`핵심 주제는 24개여야 합니다: 현재 ${translationLocales.size}개`);
-  if (identifiers.size !== 144) errors.push(`공개 준비 글은 144개여야 합니다: 현재 ${identifiers.size}개`);
+  const expectedPosts = 24 * BLOG_LOCALES.length;
+  if (identifiers.size !== expectedPosts) errors.push(`공개 준비 글은 ${expectedPosts}개여야 합니다: 현재 ${identifiers.size}개`);
 
   return errors;
 }

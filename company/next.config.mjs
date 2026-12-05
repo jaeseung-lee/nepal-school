@@ -44,6 +44,8 @@ const nextConfig = {
         destination: "https://www.jeongwoohrd.com/:path*",
         permanent: true,
       },
+      { source: "/study-in-japan", destination: "/services", permanent: true },
+      { source: "/:locale(en|ja|ne|vi|lo)/study-in-japan", destination: "/:locale/services", permanent: true },
     ];
   },
   async headers() {

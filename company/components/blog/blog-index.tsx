@@ -30,7 +30,7 @@ function ArticleCard({ post, locale, featured = false }: { post: BlogPost; local
       <div className={featured ? "lg:col-span-5 lg:pl-4" : "mt-6"}>
         <p className="flex flex-wrap items-center gap-x-3 gap-y-2 text-meta text-muted">
           <span className="font-semibold text-ink">{post.category}</span>
-          <span>{post.readingMinutes}{copy.minutes}</span>
+          <span>{post.readingMinutes.toLocaleString(locale)}{copy.minutes}</span>
           {post.status !== "published" ? (
             <span className="border border-ink px-2 py-0.5 font-semibold text-ink">{post.status === "scheduled" ? copy.scheduledBadge : copy.reviewBadge}</span>
           ) : null}

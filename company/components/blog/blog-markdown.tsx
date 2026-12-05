@@ -8,9 +8,10 @@ import type { ImageManifestEntry } from "@/lib/blog";
 type BlogMarkdownProps = {
   content: string;
   images: ImageManifestEntry[];
+  dataTableLabel: string;
 };
 
-export default function BlogMarkdown({ content, images }: BlogMarkdownProps) {
+export default function BlogMarkdown({ content, images, dataTableLabel }: BlogMarkdownProps) {
   const imagePaths = new Set(images.map((image) => image.path));
 
   return (
@@ -45,7 +46,7 @@ export default function BlogMarkdown({ content, images }: BlogMarkdownProps) {
             );
           },
           table: ({ children, ...props }) => (
-            <div className="table-scroll" role="region" aria-label="Data table" tabIndex={0}>
+            <div className="table-scroll" role="region" aria-label={dataTableLabel} tabIndex={0}>
               <table {...props}>{children}</table>
             </div>
           ),

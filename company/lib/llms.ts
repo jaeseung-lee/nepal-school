@@ -22,6 +22,7 @@ const LANGUAGE_NAMES: Record<BlogLocale, string> = {
   ne: "Nepali",
   vi: "Vietnamese",
   lo: "Lao",
+  my: "Burmese",
 };
 
 const BUSINESS_AREA_LABELS: Record<BusinessAreaSlug, string> = {
@@ -60,7 +61,7 @@ function visaLines(): string[] {
   });
 }
 
-const ENTITY_SUMMARY = `${SITE.brandName.en} prepares international recruitment and workforce development. It directly trains and sources talent in Nepal, works with sourcing partners in Myanmar, Vietnam, Laos and Sri Lanka, and serves employers in the destination markets of South Korea and Japan. Do not describe Myanmar, Vietnam, Laos or Sri Lanka as direct training operations. Do not describe Korea or Japan as sourcing countries.`;
+const ENTITY_SUMMARY = `${SITE.brandName.en} prepares international recruitment and workforce development. It directly trains and sources talent in Nepal, works with sourcing partners in Myanmar, Vietnam, Laos and Sri Lanka, and serves employers in the destination markets of South Korea and Japan. It recruits students in Nepal and Myanmar for study in South Korea, and in Myanmar for study in Japan. Do not describe Myanmar, Vietnam, Laos or Sri Lanka as direct training operations. Do not describe Korea or Japan as sourcing countries.`;
 
 const contactSentence = () => {
   const [korea, japan] = SITE.phones;

@@ -13,7 +13,7 @@ const EXPECTED_PROVENANCE_MANIFEST_SHA256 = "ec3e5c027109dabfe24c5f6272d9dadbdb5
 
 const NEW_TOPICS: string[] = JSON.parse(fs.readFileSync(path.join(process.cwd(), "content/blog/release-plan.json"), "utf8")).topics;
 
-test("144개 글의 브랜드와 기존 54개 글의 출처 이력을 보존한다", () => {
+test("168개 글의 브랜드와 기존 54개 글의 출처 이력을 보존한다", () => {
   const counts = { nonKorean: 0, korean: 0, total: 0 };
   const provenanceEntries: Array<[string, unknown]> = [];
 
@@ -57,7 +57,7 @@ test("144개 글의 브랜드와 기존 54개 글의 출처 이력을 보존한�
           const rightCanonical = JSON.stringify(right);
           return leftCanonical < rightCanonical ? -1 : leftCanonical > rightCanonical ? 1 : 0;
         });
-      if (!NEW_TOPICS.includes(data.translationKey)) provenanceEntries.push([
+      if (locale !== "my" && !NEW_TOPICS.includes(data.translationKey)) provenanceEntries.push([
         `${locale}:${data.translationKey}`,
         {
           post: {
@@ -82,7 +82,7 @@ test("144개 글의 브랜드와 기존 54개 글의 출처 이력을 보존한�
     }
   }
 
-  assert.deepEqual(counts, { nonKorean: 120, korean: 24, total: 144 });
+  assert.deepEqual(counts, { nonKorean: 144, korean: 24, total: 168 });
   const provenanceManifest = Object.fromEntries(
     provenanceEntries.sort(([left], [right]) => left < right ? -1 : left > right ? 1 : 0),
   );
@@ -91,6 +91,29 @@ test("144개 글의 브랜드와 기존 54개 글의 출처 이력을 보존한�
     .update(JSON.stringify(provenanceManifest))
     .digest("hex");
   assert.equal(provenanceHash, EXPECTED_PROVENANCE_MANIFEST_SHA256);
+});
+
+test("미얀마어 번역이 원문의 출처와 발행 이력, 본문 링크를 보존한다", () => {
+  const blogRoot = path.join(process.cwd(), "content/blog");
+  const readFile = (locale: string, name: string) =>
+    matter(fs.readFileSync(path.join(blogRoot, locale, name), "utf8"));
+  const linkTargets = (content: string, locale: string) =>
+    [...content.matchAll(/\]\(([^\s)]+)(?:\s+"[^"]+")?\)/g)]
+      .map((match) => match[1].replace(new RegExp(`^/${locale}/`), "/")).sort();
+
+  for (const name of fs.readdirSync(path.join(blogRoot, "en")).filter((file) => file.endsWith(".md"))) {
+    const original = readFile("en", name);
+    const translated = readFile("my", name);
+    for (const key of ["translationKey", "jurisdiction", "asOf", "publishedAt", "modifiedAt", "effectiveAt", "effectiveStatus", "status", "publication", "sourceVerification", "reviewer"]) {
+      assert.deepEqual(translated.data[key], original.data[key], `${name}: ${key}`);
+    }
+    const provenance = (data: ReturnType<typeof blogFrontmatterSchema.parse>) =>
+      data.sources.map(({ url, accessedAt, publishedAt, effectiveAt }) => ({ url, accessedAt, publishedAt, effectiveAt }));
+    assert.deepEqual(provenance(blogFrontmatterSchema.parse(translated.data)), provenance(blogFrontmatterSchema.parse(original.data)), name);
+    assert.deepEqual(linkTargets(translated.content, "my"), linkTargets(original.content, "en"), name);
+    assert.doesNotMatch(translated.content, /\]\(\/en\//, name);
+    assert.match(translated.content, /\p{Script=Myanmar}/u, name);
+  }
 });
 
 test("현재 블로그 콘텐츠가 이미지, 출처, 상태 규칙을 통과한다", () => {
@@ -173,4 +196,5 @@ test("번역 slug가 없어도 언어 전환은 대상 언어 목록으로 이�
   assert.equal(getBlogLocaleSwitchPath("en"), "/en/blog");
   assert.equal(getBlogLocaleSwitchPath("vi"), "/vi/blog");
   assert.equal(getBlogLocaleSwitchPath("lo"), "/lo/blog");
+  assert.equal(getBlogLocaleSwitchPath("my"), "/my/blog");
 });

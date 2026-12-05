@@ -59,15 +59,15 @@ function RoutePanel({ area }: { area: BusinessArea }) {
       <div className="flex items-end gap-4 sm:gap-6">
         <div>
           <p className="text-meta text-white/70">{area.ui.originLabel}</p>
-          <p className="mt-1.5 flex items-baseline gap-2">
-            <span className="text-3xl font-[750] tracking-[-0.04em]">{area.route.originCode}</span>
+          <p className="mt-1.5 flex flex-wrap items-baseline gap-x-2">
+            <span className="text-3xl font-[750] tracking-[-0.04em]">{area.route.originCodes.join(" · ")}</span>
             <span className="text-sm font-semibold">{area.route.originName}</span>
           </p>
         </div>
         <ArrowRight size={18} className="mb-2 shrink-0 text-white/70" aria-hidden="true" />
         <div>
           <p className="text-meta text-white/70">{area.ui.destinationLabel}</p>
-          <p className="mt-1.5 flex items-baseline gap-2">
+          <p className="mt-1.5 flex flex-wrap items-baseline gap-x-2">
             <span className="text-3xl font-[750] tracking-[-0.04em]">{area.route.destinationCode}</span>
             <span className="text-sm font-semibold">{area.route.destinationName}</span>
           </p>
@@ -315,7 +315,7 @@ export default function BusinessAreaDetail({ area }: { area: BusinessArea; local
             {otherAreas.map((item) => (
               <Link key={item.slug} href={localizedHref(area.locale, item.href)} className="group border-t border-ink py-6">
                 <p className="text-meta font-semibold text-muted">
-                  {item.route.originCode} → {item.route.destinationCode}
+                  {item.route.originCodes.join(" · ")} → {item.route.destinationCode}
                 </p>
                 <h3 className="mt-4 text-lg font-bold leading-snug tracking-[-0.02em] text-ink underline-offset-4 group-hover:underline">{item.hero.title}</h3>
                 <p className="mt-3 line-clamp-3 text-sm leading-6 text-muted">{item.hero.summary}</p>

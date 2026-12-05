@@ -4,7 +4,7 @@ import { BLOG_COPY } from "@/lib/blog-copy";
 import { getBlogIndexPath } from "@/lib/blog-routing";
 import { SITE_URL } from "@/lib/site";
 
-const LANGUAGE_TAGS = { ko: "ko-KR", en: "en", ja: "ja-JP", ne: "ne-NP", vi: "vi-VN", lo: "lo-LA" } as const;
+const LANGUAGE_TAGS = { ko: "ko-KR", en: "en", ja: "ja-JP", ne: "ne-NP", vi: "vi-VN", lo: "lo-LA", my: "my-MM" } as const;
 
 export default function BlogPostSchema({ post }: { post: BlogPost }) {
   const postUrl = getBlogPostUrl(post.language, post.slug);

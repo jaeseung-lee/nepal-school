@@ -47,7 +47,6 @@
     "services": "Lĩnh vực hoạt động",
     "visa": "Thông tin thị thực",
     "blog": "Kiến thức",
-    "japanStudy": "Du học Nhật Bản",
     "gallery": "Thư viện ảnh",
     "partners": "Đối tác",
     "why": "Uy tín và chuyên môn",
@@ -61,14 +60,15 @@
     "openMenu": "Mở menu",
     "closeMenu": "Đóng menu",
     "mobileNav": "Điều hướng trên thiết bị di động",
-    "mobileNotice": "Hỗ trợ sáu ngôn ngữ, bao gồm tiếng Hàn.",
+    "mobileNotice": "Hỗ trợ bảy ngôn ngữ, bao gồm tiếng Hàn.",
     "languages": {
       "ko": "한국어",
       "en": "English",
       "ja": "日本語",
       "ne": "नेपाली",
       "vi": "Tiếng Việt",
-      "lo": "ລາວ"
+      "lo": "ລາວ",
+      "my": "မြန်မာဘာသာ"
     }
   },
   "footer": {
@@ -124,7 +124,7 @@
     },
     "services": {
       "title": "Chúng tôi kết nối giáo dục, Hàn Quốc và Nhật Bản trong một hệ thống vận hành",
-      "description": "Mỗi lĩnh vực hoạt động có thể trông riêng biệt, nhưng trên thực tế tuyển chọn, đào tạo, thi cử, thị thực và ổn định cuộc sống đều được liên kết."
+      "description": "Mỗi lĩnh vực hoạt động có thể trông riêng biệt, nhưng trên thực tế tuyển chọn, đào tạo, thi cử, thị thực và ổn định cuộc sống đều được liên kết. Chúng tôi tuyển học sinh tại Nepal và Myanmar cho các chương trình du học Hàn Quốc. Tại Myanmar, chúng tôi cũng tuyển học sinh muốn du học Nhật Bản."
     },
     "partners": {
       "title": "Hoạt động toàn quốc và mạng lưới đối tác",
@@ -295,7 +295,7 @@
       "main": {
         "title": "Nhân tài không chỉ để phái cử mà cần được chuẩn bị",
         "paragraphs": {
-          "first": "Jeongwoo Human Resource Development Institute kết nối nhân tài từ Nepal, Việt Nam, Myanmar, Lào và Sri Lanka với doanh nghiệp tại Hàn Quốc và Nhật Bản. Tại Nepal, chúng tôi trực tiếp vận hành đào tạo nghề; ở các nước khác, chúng tôi tuyển chọn cùng đối tác địa phương. Chúng tôi kết nối hợp pháp nhân tài có năng lực công việc, ngôn ngữ và văn hóa với yêu cầu của doanh nghiệp.",
+          "first": "Jeongwoo Human Resource Development Institute kết nối nhân tài từ Nepal, Việt Nam, Myanmar, Lào và Sri Lanka với doanh nghiệp tại Hàn Quốc và Nhật Bản. Tại Nepal, chúng tôi trực tiếp vận hành đào tạo nghề; ở các nước khác, chúng tôi tuyển chọn cùng đối tác địa phương. Chúng tôi kết nối hợp pháp nhân tài có năng lực công việc, ngôn ngữ và văn hóa với yêu cầu của doanh nghiệp. Chúng tôi tuyển học sinh tại Nepal và Myanmar cho các chương trình du học Hàn Quốc. Tại Myanmar, chúng tôi cũng tuyển học sinh muốn du học Nhật Bản.",
           "second": "Tháng 7 năm 2026, chúng tôi ký MOU với sáu tổ chức tại Nepal để củng cố hệ thống hợp tác về tuyển chọn lao động, xác minh điều kiện, đào tạo và hành chính xuất nhập cảnh."
         },
         "servicesCta": "Lĩnh vực hoạt động",
@@ -306,13 +306,13 @@
     "services": {
       "metadata": {
         "title": "Lĩnh vực hoạt động",
-        "description": "Từ trường đào tạo nghề tại Nepal, thị thực việc làm Hàn Quốc (E-9, E-7, D-2, D-4) đến Kỹ năng đặc định Nhật Bản: ba lĩnh vực hoạt động cốt lõi và quy trình một cửa của Jeongwoo Human Resource Development Institute."
+        "description": "Chúng tôi hỗ trợ tuyển nhân lực chăm sóc và khách sạn tại Nhật Bản, nhân lực hàn tại Hàn Quốc. Chúng tôi tuyển học sinh tại Nepal và Myanmar đi học ở Hàn Quốc, và tại Myanmar đi học ở Nhật Bản."
       },
       "banner": {
         "eyebrow": "Cấu trúc hoạt động",
         "context": "Vận hành tích hợp đào tạo, thị thực và kết nối",
         "title": "Lĩnh vực hoạt động",
-        "description": "Đây không chỉ là giới thiệu nhân lực đơn thuần. Chúng tôi kết nối doanh nghiệp với nhân tài đã được xác minh thông qua cấu trúc tích hợp đào tạo tại địa phương, thị thực và kết nối.",
+        "description": "Đây không chỉ là giới thiệu nhân lực đơn thuần. Chúng tôi kết nối doanh nghiệp với nhân tài đã được xác minh thông qua cấu trúc tích hợp đào tạo tại địa phương, thị thực và kết nối. Chúng tôi tuyển học sinh tại Nepal và Myanmar cho các chương trình du học Hàn Quốc. Tại Myanmar, chúng tôi cũng tuyển học sinh muốn du học Nhật Bản.",
         "crumb": "Lĩnh vực hoạt động",
         "alt": "Hình ảnh thực tế minh họa cho Lĩnh vực hoạt động"
       },

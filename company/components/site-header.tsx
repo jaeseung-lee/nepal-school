@@ -4,9 +4,9 @@ import { ArrowUpRight } from "@phosphor-icons/react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, type FocusEvent } from "react";
+import { notoSansMyanmar } from "@/app/fonts";
 import { BrandLogo } from "@/components/brand-logo";
 import { getNavItems, getPrimaryNavItems } from "@/lib/nav";
-import { MYANMAR_STUDY_PATH } from "@/lib/study-in-japan-routing";
 import {
   BLOG_LOCALES,
   getBlogIndexPath,
@@ -33,6 +33,7 @@ export default function SiteHeader() {
   const messages = getMessages(locale);
   const [menuOpen, setMenuOpen] = useState(false);
   const [languageOpen, setLanguageOpen] = useState(false);
+  const [blogTranslations, setBlogTranslations] = useState<Record<string, string>>({});
   const [scrolled, setScrolled] = useState(false);
   const headerRef = useRef<HTMLElement>(null);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
@@ -41,7 +42,6 @@ export default function SiteHeader() {
   const primaryNavItems = getPrimaryNavItems(locale);
   const onBlog = isBlogPath(pathname);
   const onBilingualBusinessArea = BUSINESS_AREA_PATH.test(pathname);
-  const showMyanmarStudy = !onBlog && !onBilingualBusinessArea;
   const languageOptions = onBlog
     ? BLOG_LOCALES
     : onBilingualBusinessArea
@@ -53,7 +53,9 @@ export default function SiteHeader() {
     return pathname === resolved || (resolved !== "/" && pathname.startsWith(`${resolved}/`));
   };
   const localeHref = (language: (typeof LOCALES)[number]) =>
-    onBlog && isBlogLocale(language) ? getBlogLocaleSwitchPath(language) : changeLocalePathname(pathname, language);
+    onBlog && isBlogLocale(language)
+      ? blogTranslations[language] ?? getBlogLocaleSwitchPath(language)
+      : changeLocalePathname(pathname, language);
   const closeAll = () => {
     setMenuOpen(false);
     setLanguageOpen(false);
@@ -62,7 +64,15 @@ export default function SiteHeader() {
   useEffect(() => {
     setMenuOpen(false);
     setLanguageOpen(false);
+    setBlogTranslations({});
   }, [pathname]);
+
+  useEffect(() => {
+    if (!onBlog || (!languageOpen && !menuOpen)) return;
+    // Article metadata lists the published counterparts, including their translated slugs.
+    const links = document.head.querySelectorAll<HTMLLinkElement>('link[rel="alternate"][hreflang]');
+    setBlogTranslations(Object.fromEntries(Array.from(links, (link) => [link.hreflang, new URL(link.href).pathname])));
+  }, [pathname, onBlog, languageOpen, menuOpen]);
 
   useEffect(() => {
     const updateScrolled = () => setScrolled(window.scrollY > SCROLL_THRESHOLD);
@@ -128,7 +138,7 @@ export default function SiteHeader() {
       <div className="page-wrap grid h-header grid-cols-[minmax(0,1fr)_auto] items-center gap-3 xl:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] xl:gap-8">
         <nav
           aria-label={messages.header.primaryNav}
-          className={`${locale === "vi" ? "hidden min-[90rem]:flex" : "hidden xl:flex"} items-center gap-[clamp(1rem,2vw,2.5rem)]`}
+          className={`${locale === "vi" || locale === "my" ? "hidden min-[90rem]:flex" : "hidden xl:flex"} items-center gap-[clamp(1rem,2vw,2.5rem)]`}
         >
           {primaryNavItems.map((item) => (
             <Link
@@ -187,19 +197,11 @@ export default function SiteHeader() {
                     aria-current={language === locale ? "true" : undefined}
                     className="flex min-h-11 items-center justify-between gap-4 px-4 text-sm text-white/80 transition hover:bg-white/10 hover:text-white aria-[current=true]:font-semibold aria-[current=true]:text-white"
                   >
-                    <span>{messages.header.languages[language]}</span>
+                    <span className={language === "my" ? notoSansMyanmar.className : undefined}>{messages.header.languages[language]}</span>
                     <span className="text-[11px] tracking-[0.08em] text-white/50" aria-hidden="true">{language.toUpperCase()}</span>
                   </Link>
                 </li>
               ))}
-              {showMyanmarStudy && (
-                <li className="mt-2 border-t border-white/15 pt-2">
-                  <Link href={MYANMAR_STUDY_PATH} hrefLang="my" className="block px-4 py-2 text-sm text-white/85 hover:bg-white/10 hover:text-white">
-                    <span lang="my">မြန်မာဘာသာ</span>
-                    <span className="block text-xs text-night-muted">{messages.nav.japanStudy}</span>
-                  </Link>
-                </li>
-              )}
             </ul>
           </div>
 
@@ -274,16 +276,13 @@ export default function SiteHeader() {
                   aria-current={language === locale ? "true" : undefined}
                   className={`inline-flex min-h-11 items-center rounded-full border px-4 text-sm font-semibold transition ${language === locale ? "border-white bg-white text-ink" : "border-white/25 text-white/80 hover:border-white/60 hover:text-white"}`}
                 >
-                  {messages.header.languages[language]}
+                  <span className={language === "my" ? notoSansMyanmar.className : undefined}>{messages.header.languages[language]}</span>
                 </Link>
               ))}
             </div>
-            {showMyanmarStudy && (
-              <Link href={MYANMAR_STUDY_PATH} hrefLang="my" className="mt-3 inline-flex min-h-11 flex-wrap items-center gap-x-2 text-sm text-white/85 underline underline-offset-4 hover:text-white">
-                <span lang="my">မြန်မာဘာသာ</span>
-                <span className="text-xs">{messages.nav.japanStudy}</span>
-              </Link>
-            )}
+            {!onBlog && !onBilingualBusinessArea ? (
+              <p className="mt-4 text-xs leading-5 text-night-muted">{messages.header.mobileNotice}</p>
+            ) : null}
 
             <Link
               href={localizedHref(locale, "/contact")}

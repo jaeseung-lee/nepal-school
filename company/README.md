@@ -28,7 +28,7 @@ npm run test:design # 모노톤 디자인 가드 (삭제된 색 토큰·유채�
 
 ## 다국어(i18n) 및 번역 검사
 
-- 기준 카탈로그는 한국어 `messages/ko.json`과 `messages/visa/ko.json`이며, 지원 로케일은 `ko`, `en`, `ja`, `ne`, `vi`, `lo`입니다.
+- 기준 카탈로그는 한국어 `messages/ko.json`과 `messages/visa/ko.json`이며, 지원 로케일은 `ko`, `en`, `ja`, `ne`, `vi`, `lo`, `my`입니다.
 - 한국어 URL은 접두사 없이 `/about`처럼 유지하고, 다른 언어는 `/{locale}/...` 형식(예: `/en/about`, `/ja/about`)을 사용합니다.
 - `company/`에서 `npm run test:i18n`을 실행하면 한국어 기준의 모든 번역 키가 각 로케일 카탈로그에 있는지 검사합니다.
 - 저장소 루트에서 `npm install`을 실행하면 Husky가 활성화되며, 커밋 전(pre-commit)에 같은 번역 키 검사가 자동으로 실행됩니다.

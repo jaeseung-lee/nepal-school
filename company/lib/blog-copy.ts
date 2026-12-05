@@ -1,6 +1,7 @@
 import type { BlogLocale } from "@/lib/blog-routing";
 
 type BlogCopy = {
+  dataTable: string;
   eyebrow: string;
   indexTitle: string;
   indexDescription: string;
@@ -37,6 +38,7 @@ type BlogCopy = {
 
 export const BLOG_COPY: Record<BlogLocale, BlogCopy> = {
   ko: {
+    dataTable: "데이터 표",
     eyebrow: "INSIGHTS",
     indexTitle: "외국인력 채용 실무 가이드",
     indexDescription: "직무와 계약부터 입국·정착까지 기업이 확인할 순서와 공식 자료를 안내합니다.",
@@ -71,6 +73,7 @@ export const BLOG_COPY: Record<BlogLocale, BlogCopy> = {
     processLabel: "이 글에서 확인할 내용",
   },
   en: {
+    dataTable: "Data table",
     eyebrow: "INSIGHTS",
     indexTitle: "Evidence-based guides for international hiring",
     indexDescription: "Practical sequences for roles, contracts, entry procedures and settlement support, with links to the responsible authorities.",
@@ -105,6 +108,7 @@ export const BLOG_COPY: Record<BlogLocale, BlogCopy> = {
     processLabel: "In this article",
   },
   ja: {
+    dataTable: "データ表",
     eyebrow: "INSIGHTS",
     indexTitle: "外国人材採用の実務ガイド",
     indexDescription: "職務、雇用契約、入国手続、定着支援について、確認する順番と公式情報へのリンクを掲載しています。",
@@ -139,6 +143,7 @@ export const BLOG_COPY: Record<BlogLocale, BlogCopy> = {
     processLabel: "この記事で確認すること",
   },
   ne: {
+    dataTable: "तथ्याङ्क तालिका",
     eyebrow: "INSIGHTS",
     indexTitle: "वैदेशिक जनशक्ति भर्तीका लागि प्रमाणमा आधारित व्यावहारिक मार्गदर्शिका",
     indexDescription: "भिसाको नाम मात्र होइन, पद, सम्झौता, प्रवेश र बसोबास सहयोगको क्रम तथा आधिकारिक पुष्टि गर्ने स्थान स्पष्ट गर्छौँ।",
@@ -173,6 +178,7 @@ export const BLOG_COPY: Record<BlogLocale, BlogCopy> = {
     processLabel: "यो लेख पढ्ने क्रम",
   },
   vi: {
+    dataTable: "Bảng dữ liệu",
     eyebrow: "KIẾN THỨC",
     indexTitle: "Hướng dẫn thực tiễn có căn cứ cho tuyển dụng quốc tế",
     indexDescription: "Trình tự về công việc, hợp đồng, nhập cảnh và hỗ trợ ổn định cùng đường dẫn đến cơ quan chính thức.",
@@ -206,7 +212,43 @@ export const BLOG_COPY: Record<BlogLocale, BlogCopy> = {
     latestCta: "Xem tất cả",
     processLabel: "Nội dung bài",
   },
+  my: {
+    dataTable: "အချက်အလက်ဇယား",
+    eyebrow: "ဆောင်းပါးများ",
+    indexTitle: "နိုင်ငံခြားလုပ်သား ခန့်ထားရေး လက်တွေ့လမ်းညွှန်",
+    indexDescription: "အလုပ်တာဝန်နှင့် စာချုပ်မှ ဝင်ရောက်မှုနှင့် အခြေချနေထိုင်မှုအထိ အလုပ်ရှင် စစ်ဆေးရမည့် အဆင့်များနှင့် သက်ဆိုင်ရာဌာနများ၏ လမ်းညွှန်ချက်များကို ဖတ်ရှုနိုင်သည်။",
+    policyNotice: "စည်းမျဉ်းများ ပြောင်းလဲနိုင်ပါသည်။ မလျှောက်ထားမီ ဆောင်းပါး၏ အချက်အလက် အကျုံးဝင်ရက်၊ ပြင်ဆင်ရက်နှင့် သက်ဆိုင်ရာဌာန၏ လက်ရှိ လမ်းညွှန်ချက်ကို စစ်ဆေးပါ။",
+    indexSeoTitle: "နိုင်ငံခြားလုပ်သား ခန့်ထားရေးနှင့် ဗီဇာလမ်းညွှန်",
+    indexSeoDescription: "ကိုရီးယား အလုပ်ဗီဇာနှင့် ဂျပန် သတ်မှတ်ကျွမ်းကျင်လုပ်သား ခေါ်ယူရေးအတွက် အလုပ်ရှင် လက်တွေ့လမ်းညွှန်များကို တရားဝင်ကိုးကားချက်၊ အချက်အလက်ရက်စွဲတို့နှင့်အတူ ဖော်ပြထားသည်။",
+    emptyTitle: "တရားဝင်ရင်းမြစ်များနှင့် စစ်ဆေးပြီး ဆောင်းပါးများ ပြင်ဆင်နေပါသည်",
+    emptyDescription: "တရားဝင်ကိုးကားချက်များနှင့် တိုက်စစ်ပြီးသော ဆောင်းပါးများကို ဤနေရာတွင် တင်ပေးပါသည်။",
+    readArticle: "ဆောင်းပါးဖတ်ရန်",
+    updated: "ပြင်ဆင်ရက်",
+    published: "ထုတ်ဝေရက်",
+    minutes: " မိနစ်",
+    reviewBadge: "စိစစ်ဆဲ",
+    scheduledBadge: "ထုတ်ဝေရန် ရက်သတ်မှတ်ပြီး",
+    home: "ပင်မစာမျက်နှာ",
+    indexName: "ဆောင်းပါးများ",
+    asOf: "အချက်အလက် အကျုံးဝင်ရက်",
+    jurisdiction: "သက်ဆိုင်ရာနိုင်ငံ",
+    author: "ရေးသားသူ",
+    sourcesTitle: "တရားဝင် ကိုးကားချက်များ",
+    sourcesDescription: "ဆောင်းပါး၏ အဓိကအချက်များကို အောက်ပါ မူရင်းထုတ်ပြန်ချက်များနှင့် တိုက်ဆိုင်စစ်ဆေးထားသည်။",
+    accessedAt: "စစ်ဆေးရက်",
+    effectiveAt: "စတင်အသက်ဝင်ရက်",
+    relatedTitle: "ဆက်စပ်လမ်းညွှန်များ",
+    backToIndex: "ဆောင်းပါးအားလုံး ကြည့်ရန်",
+    contactTitle: "မိမိလုပ်ငန်း၏ အလုပ်ခန့်ထားရေး လိုအပ်ချက်များကို ပြင်ဆင်ပါ",
+    contactDescription: "သင်တန်း၊ အလုပ်ချိတ်ဆက်မှု၊ ဗီဇာနှင့် အခြေချနေထိုင်မှုအတွက် လိုအပ်မည့် အဆင့်များနှင့် တာဝန်များကို ကြည့်ရှုပါ။",
+    contactCta: "အလုပ်ခန့်ရန် ပြင်ဆင်မှု",
+    latestTitle: "နောက်ဆုံး ဆောင်းပါးများ",
+    latestDescription: "အလုပ်ရှင်များ စစ်ဆေးရမည့် အလုပ်ခန့်ထားရေးနှင့် ဗီဇာဆိုင်ရာ အချက်များကို တရားဝင်ရင်းမြစ်များအပေါ် အခြေခံ၍ ရှင်းပြထားသည်။",
+    latestCta: "အားလုံး ကြည့်ရန်",
+    processLabel: "ဤဆောင်းပါးတွင်",
+  },
   lo: {
+    dataTable: "ຕາຕະລາງຂໍ້ມູນ",
     eyebrow: "ບົດຄວາມ",
     indexTitle: "ຄູ່ມືປະຕິບັດທີ່ມີແຫຼ່ງອ້າງອີງສຳລັບການຈ້າງສາກົນ",
     indexDescription: "ລຳດັບການກວດວຽກ, ສັນຍາ, ການເຂົ້າປະເທດ ແລະ ການຕັ້ງຖິ່ນຖານ ພ້ອມແຫຼ່ງທາງການ.",
@@ -243,7 +285,7 @@ export const BLOG_COPY: Record<BlogLocale, BlogCopy> = {
 };
 
 export function formatBlogDate(locale: BlogLocale, date: string): string {
-  const languageTag = { ko: "ko-KR", en: "en-US", ja: "ja-JP", ne: "ne-NP", vi: "vi-VN", lo: "lo-LA" }[locale];
+  const languageTag = { ko: "ko-KR", en: "en-US", ja: "ja-JP", ne: "ne-NP", vi: "vi-VN", lo: "lo-LA", my: "my-MM" }[locale];
   // 날짜는 한국 기준 자정으로 만든다. 서버(Vercel) 시간대는 UTC라 timeZone을 지정하지 않으면 하루 전 날짜로 표시된다.
   return new Intl.DateTimeFormat(languageTag, {
     year: "numeric",
